@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    :root { --main-bg: #fff0f5; --accent: #ff69b4; --card-bg: #ffffff; }
+    body { font-family: 'Arial', sans-serif; background-color: var(--main-bg); text-align: center; color: var(--accent); margin: 0; padding: 20px; }
+    .tabs { display: flex; justify-content: center; gap: 10px; margin-bottom: 20px; }
+    button { padding: 10px 20px; border: none; border-radius: 20px; cursor: pointer; background: var(--card-bg); color: var(--accent); border: 2px solid var(--accent); transition: 0.3s; }
+    button.active { background: var(--accent); color: white; }
+    .content { display: none; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 15px; }
+    .content.active { display: grid; }
+    .card { background: white; border-radius: 15px; padding: 15px; cursor: pointer; box-shadow: 2px 2px 10px #ffc0cb; transition: 0.3s; }
+    .card:hover { transform: scale(1.05); }
+    .toast { visibility: hidden; position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--accent); color: white; padding: 10px 20px; border-radius: 20px; }
+  </style>
+</head>
+<body>
+  <h1>🎀 Sanrio Collection 🎀</h1>
+  <div class="tabs">
+    <button onclick="showTab('kaomoji')" class="active">Kaomojis</button>
+    <button onclick="showTab('emojis')">Emojis</button>
+    <button onclick="showTab('stickers')">Stickers</button>
+  </div>
+
+  <div id="kaomoji" class="content active"></div>
+  <div id="emojis" class="content"></div>
+  <div id="stickers" class="content"></div>
+  <div id="toast" class="toast">Copied!</div>
+
+  <script>
+    const data = {
+      kaomoji: ["(｡♥‿♥｡)", "(⁄ ⁄>⁄ ▽ ⁄<⁄ ⁄)", "૮ ˶ᵔ ᵕ ᵔ˶ ა", "૮꒰ ˶• ༝ •˶꒱ა", "(｡˃ ᵕ ˂ )", "૮꒰ ᴖ ꒳ ᴖ ꒱ა", "ʕ •ᴥ• ʔ", "꒰ ˶• ༝ •˶ ꒱", "(｡•́‿•̀｡)", "૮ ˃̵` ‿ ´ ˂̵ 𝟩", "૮₍ ˃̵͈᷄ . ˂̵͈᷅ ₎ა", "( ˶ˆ꒳ˆ˵ )", "૮(˶ㅠຶ︿ㅠຶ˶)ა", "૮꒰⸝⸝> <⸝⸝꒱ა", "૮₍ 𝓒. ₎ა", "(ꈍᴗꈍ)", "૮꒰ ꕤ ꒳ ꕤ ꒱ა", "(⌯˃̶᷄ ﹏ ˂̶᷄⌯)ﾟ", "૮₍ ˶•́ ‸ •̀˶ ₎ა", "꒰ᐢ. .ᐢ꒱", "૮₍ ˃̵ᴗ˂̵ ₎ა", "(˵ •̀ ᴗ - ˵ ) ✧", "૮₍｡ •ᴖ• ｡₎ა", "ଘ(੭ˊᵕˋ)੭", "૮꒰˵• ᴥ •˵꒱ა", "꒰ა ˊᵕˋ ໒꒱", "(✿◡‿◡)", "૮₍ ˶• . •˶ ₎ა", "ฅ(˃꒳˂)ฅ", "(づ◡﹏◡)づ", "૮₍ ˶ᵔ ᵕ ᵔ˶ ₎ა", "꒰ა ᴖ ꒳ ᴖ ໒꒱", "૮(˶◉ε◉˶)ა", "(´｡• ᵕ •｡`)", "૮₍ ˃ ⤙ ˂ ₎ა"],
+      emojis: ["🎀", "⭐", "🌸", "🍰", "🍭", "✨", "☁️", "🍡", "💖", "🍦", "🌈", "🍬", "🍓", "🧸", "🦄", "🍥", "🧁", "💌", "🩰", "🌙"],
+      stickers: ["(🎀﹏🎀)", "(✿◠‿◠)", "(ᵔ.ᵔ)", "(ᵔᴥᵔ)", "(˵ᵔᵕᵔ˵)", "(˶˃ ᵕ ˂˶)", "(づ ◕‿◕ )づ", "(｡◕‿◕｡)", "(｡♥‿♥｡)", "(っ˘ω˘ς)"]
+    };
+
+    function showTab(id) {
+      document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+      document.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      event.target.classList.add('active');
+    }
+
+    Object.keys(data).forEach(key => {
+      const container = document.getElementById(key);
+      data[key].forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'card';
+        div.innerHTML = item;
+        div.onclick = () => {
+          navigator.clipboard.writeText(item);
+          const toast = document.getElementById('toast');
+          toast.style.visibility = 'visible';
+          setTimeout(() => toast.style.visibility = 'hidden', 2000);
+        };
+        container.appendChild(div);
+      });
+    });
+  </script>
+</body>
+</html>
